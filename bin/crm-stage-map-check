@@ -1,0 +1,25 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/crm_stage_map_check'
+
+if ARGV.empty? || ARGV.include?('-h') || ARGV.include?('--help')
+  warn "usage: crm-stage-map-check stages.csv [--strict]\n" \
+       "CSV columns: record_id, old_stage, new_stage. Exit 1 with --strict when anything is unmapped or in conflict, 2 for bad input. " \
+       "More: https://www.onegtmlab.dev/tool-directory/compare/hubspot-vs-salesforce"
+  exit 2
+end
+
+begin
+  path, strict = CrmStageMapCheck.parse_args(ARGV)
+  result = CrmStageMapCheck.analyze(CrmStageMapCheck.from_csv(File.read(path)))
+rescue ArgumentError, Errno::ENOENT, Errno::EISDIR, Errno::EACCES, CSV::MalformedCSVError => e
+  warn "error: #{e.message}"
+  exit 2
+end
+
+print CrmStageMapCheck.render(result)
+if strict && CrmStageMapCheck.strict_failure?(result)
+  warn "strict: #{result[:unmapped]} unmapped, #{result[:conflicts]} conflict(s)"
+  exit 1
+end

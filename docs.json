@@ -1,0 +1,10 @@
+{
+  "name": "crm-stage-map-check",
+  "description": "Ruby CLI and library: checks an old stage to new stage mapping for a CRM move: unmapped records, old stages that split across new ones and new stages that merge several old ones.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

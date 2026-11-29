@@ -1,0 +1,11 @@
+record_id,old_stage,new_stage
+r1,Stage A,Stage X
+r2,stage a,Stage X
+r3,Stage A,Stage Y
+r4,Stage B,Stage X
+r5,Stage B,stage x
+r6,Stage C,Stage Z
+r7,Stage C,
+r8,Stage D,
+r9,Stage D,
+r10,Stage E,Stage Z
